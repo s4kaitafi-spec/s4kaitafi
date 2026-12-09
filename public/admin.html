@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S4KAITAFI | Administrator Dashboard</title>
+<style>
+:root{--navy:#12345b;--blue:#1767a5;--bg:#f3f6fa;--ink:#172536;--muted:#64748b;--line:#e2e8f0;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}
+header{background:linear-gradient(110deg,var(--navy),var(--blue));color:#fff;padding:22px max(5vw,18px)}header h1{margin:0;font-size:20px}header p{margin:7px 0 0;opacity:.9}
+main{max-width:1200px;margin:26px auto;padding:0 16px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px;margin-bottom:17px;box-shadow:0 3px 12px #132c4a0a}
+.login{max-width:500px;margin:35px auto}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row .grow{flex:1}input{padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;min-width:0}button{border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eaf0f6;color:#243b53}button:disabled{opacity:.6;cursor:wait}.muted{color:var(--muted);font-size:12px}.msg{margin-top:12px;color:#a12828;min-height:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f5f8fc;border:1px solid var(--line);border-radius:10px;padding:15px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:26px;margin-top:6px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:920px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#f6f8fb;color:#526276;font-size:11px;text-transform:uppercase;letter-spacing:.4px}td{font-size:13px}.photo{width:46px;height:46px;object-fit:cover;border-radius:7px;border:1px solid var(--line)}.status{padding:8px 11px;border-radius:8px;background:#eef8f1;color:#17683b;font-size:12px}.hidden{display:none!important}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}header h1{font-size:17px}.login{margin:20px auto}}
+</style>
+</head>
+<body>
+<header><h1>SOCIETY FOR KAITAFI (S4KAITAFI)</h1><p>Administrator access · Membership records</p></header>
+<main>
+<section id="loginCard" class="card login">
+<h2>Administrator Login</h2><p class="muted">Sign in with the authorised S4KAITAFI administrator account.</p>
+<form id="loginForm"><p><input id="email" type="email" autocomplete="username" placeholder="Administrator email" required style="width:100%"></p><p><input id="password" type="password" autocomplete="current-password" placeholder="Password" required style="width:100%"></p><button id="loginButton" type="submit">Sign in</button></form><div id="loginMsg" class="msg" role="alert"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card row"><div class="grow"><h2 style="margin:0 0 5px">Membership Dashboard</h2><span id="signedIn" class="muted"></span></div><span class="status">Private administrator view</span><button id="refresh" class="secondary">Refresh records</button><button id="export">Export CSV</button><button id="logout" style="background:#a52c35">Sign out</button></div>
+<div class="stats card"><div class="stat"><span>Total registrations</span><strong id="total">0</strong></div><div class="stat"><span>Male</span><strong id="male">0</strong></div><div class="stat"><span>Female</span><strong id="female">0</strong></div><div class="stat"><span>LGAs represented</span><strong id="lgas">0</strong></div></div>
+<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">Submitted registrations</h3><span id="recordCount" class="muted"></span></div><input id="search" type="search" placeholder="Search name, phone, LGA, ward…" style="width:min(100%,330px)"></div><div id="dataMsg" class="msg" role="status"></div><div class="tablewrap"><table><thead><tr><th>Passport</th><th>Full name</th><th>Phone</th><th>Email</th><th>Gender</th><th>LGA</th><th>Ward</th><th>Polling unit</th><th>Occupation</th><th>Community</th><th>Date registered</th></tr></thead><tbody id="rows"><tr><td colspan="11">Loading records…</td></tr></tbody></table></div></div>
+<p class="muted">Member records are visible only to the authorised administrator. Keep your login password private.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://cmdwpmygxaqwgxooqmbp.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_C5qYyZFVMqAopdYevmbMog_12plmGuJ';
+const ADMIN_EMAIL='s4kaitafi@gmail.com';
+const BUCKET='member-passports';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);let members=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showLogin(message=''){ $('loginCard').classList.remove('hidden');$('dashboard').classList.add('hidden');$('loginMsg').textContent=message; }
+function showDashboard(email){$('loginCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('signedIn').textContent='Signed in as '+email;}
+async function getPhoto(path){if(!path)return '';if(/^https?:\/\//i.test(path))return path;const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,600);return error?'':data?.signedUrl||'';}
+async function loadMembers(){ $('dataMsg').textContent='Loading registrations…';$('rows').innerHTML='<tr><td colspan="11">Loading records…</td></tr>';
+ const {data,error}=await db.from('members').select('id,full_name,phone_number,email,gender,lga,ward,community,passport_url,created_at,polling_unit,occupation').order('created_at',{ascending:false});
+ if(error){$('dataMsg').textContent='Unable to load records: '+error.message;$('rows').innerHTML='<tr><td colspan="11">Records could not be loaded.</td></tr>';return;}
+ members=data||[];
+ const photos=await Promise.all(members.map(m=>getPhoto(m.passport_url)));
+ members=members.map((m,i)=>({...m,photo_url:photos[i]}));
+ render();$('dataMsg').textContent='';
+}
+function render(){const q=$('search').value.trim().toLowerCase();const filtered=members.filter(m=>[m.full_name,m.phone_number,m.email,m.gender,m.lga,m.ward,m.polling_unit,m.occupation,m.community].join(' ').toLowerCase().includes(q));
+ $('total').textContent=members.length;$('male').textContent=members.filter(m=>(m.gender||'').toLowerCase()==='male').length;$('female').textContent=members.filter(m=>(m.gender||'').toLowerCase()==='female').length;$('lgas').textContent=new Set(members.map(m=>(m.lga||'').toLowerCase()).filter(Boolean)).size;$('recordCount').textContent=filtered.length+' record(s) shown';
+ $('rows').innerHTML=filtered.map(m=>`<tr><td>${m.photo_url?`<a href="${esc(m.photo_url)}" target="_blank" rel="noopener"><img class="photo" src="${esc(m.photo_url)}" alt="Passport"></a>`:'—'}</td><td>${esc(m.full_name)}</td><td>${esc(m.phone_number)}</td><td>${esc(m.email)}</td><td>${esc(m.gender)}</td><td>${esc(m.lga)}</td><td>${esc(m.ward)}</td><td>${esc(m.polling_unit)}</td><td>${esc(m.occupation)}</td><td>${esc(m.community)}</td><td>${m.created_at?new Date(m.created_at).toLocaleDateString():''}</td></tr>`).join('')||'<tr><td colspan="11">No matching registrations found.</td></tr>';
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginButton');btn.disabled=true;btn.textContent='Signing in…';$('loginMsg').textContent='';
+ const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){showLogin('This email is not authorised for this dashboard.');btn.disabled=false;btn.textContent='Sign in';return;}
+ const {data,error}=await db.auth.signInWithPassword({email,password:$('password').value});$('password').value='';btn.disabled=false;btn.textContent='Sign in';
+ if(error){showLogin('Login failed. Please check your password and try again.');return;}if(data.user?.email?.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();showLogin('This account is not authorised.');return;}showDashboard(data.user.email);await loadMembers();
+});
+$('refresh').addEventListener('click',loadMembers);$('search').addEventListener('input',render);
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();members=[];showLogin('You have signed out.');});
+$('export').addEventListener('click',()=>{const cols=['full_name','phone_number','email','gender','lga','ward','polling_unit','occupation','community','created_at'];const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv=[cols.join(','),...members.map(m=>cols.map(k=>quote(m[k])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='S4KAITAFI_members.csv';a.click();URL.revokeObjectURL(url);});
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL){showDashboard(session.user.email);await loadMembers();}else if(session){await db.auth.signOut();}})();
+</script>
+</body></html>

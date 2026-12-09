@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075b45">
+<title>S4KAITAFI | Society for Kaitafi</title>
+<style>
+:root{--green:#075b45;--navy:#10243a;--light:#f3f7f5;--ink:#1d2b27}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--light);line-height:1.55}
+header{background:var(--green);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.35rem;letter-spacing:.04em}.brand small{display:block;font-size:.75rem;font-weight:500;letter-spacing:0}
+nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy),var(--green));color:#fff;padding:58px 6%;text-align:center}
+.hero .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:5px 14px;font-size:.9rem}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);margin:16px 0 8px}.hero p{max-width:720px;margin:0 auto 22px}
+.btn{display:inline-block;background:#fff;color:var(--green);font-weight:800;text-decoration:none;padding:12px 20px;border-radius:8px}
+main{max-width:980px;margin:28px auto;padding:0 16px}.panel{background:#fff;padding:24px;border-radius:14px;box-shadow:0 5px 22px #10243a12;margin-bottom:22px}
+h2{color:var(--green);margin-top:0}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.fact{background:#f1f6f3;border-left:4px solid var(--green);padding:14px;border-radius:8px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{display:block;font-weight:700;font-size:.93rem}input,select{width:100%;margin-top:6px;padding:12px;border:1px solid #cbd6d1;border-radius:7px;font:inherit;background:#fff}
+.full{grid-column:1/-1}.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400}.consent input{width:auto;margin-top:5px}
+button{background:var(--green);color:#fff;border:0;border-radius:8px;padding:13px 20px;font-size:1rem;font-weight:800;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+.admin-access{margin-top:22px;border-top:1px solid #e2e9e5;padding-top:16px}.admin-access summary{color:var(--green);font-weight:700;cursor:pointer}.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.admin-stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.admin-stat{background:#f1f6f3;padding:12px 16px;border-radius:8px}.admin-table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:9px;border-bottom:1px solid #e1e8e4;text-align:left;white-space:nowrap}th{background:#f1f6f3;color:var(--green)}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.admin-actions button.secondary{background:var(--navy)}.admin-photo{width:48px;height:48px;object-fit:cover;border-radius:6px}
+#status{margin-top:12px;font-weight:700}.note{font-size:.9rem;color:#5b6963}footer{text-align:center;padding:24px;background:var(--navy);color:#fff;margin-top:40px}
+@media(max-width:620px){form{grid-template-columns:1fr}.full{grid-column:auto}nav a{margin:0 12px 0 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">S4KAITAFI<small>Society for Kaitafi</small></div>
+  <nav><a href="#about">About</a><a href="#register">Registration</a></nav>
+</header>
+<section class="hero">
+  <span class="tag">Bade–Jakusko Federal Constituency · Yobe State</span>
+  <h1>Society for Kaitafi</h1>
+  <p>An independent membership information and registration platform for S4KAITAFI.</p>
+  <a class="btn" href="#register">Membership registration</a>
+</section>
+<main>
+<section class="panel" id="about">
+  <h2>About S4KAITAFI</h2>
+  <p>S4KAITAFI is a membership organisation associated with Hon. Sani Ahmed Kaitafi of the Bade–Jakusko Federal Constituency, Yobe State.</p>
+  <div class="facts">
+    <div class="fact"><strong>Organisation</strong><br>Society for Kaitafi (S4KAITAFI)</div>
+    <div class="fact"><strong>Party affiliation</strong><br>African Democratic Congress (ADC)</div>
+    <div class="fact"><strong>Constituency</strong><br>Bade–Jakusko, Yobe State</div>
+  </div>
+</section>
+<section class="panel" id="register">
+  <h2>Member registration</h2>
+  <p>Please enter accurate details. Submission records your registration in the S4KAITAFI membership database.</p>
+  <form id="memberForm">
+    <label>Full name *<input name="full_name" required minlength="2" maxlength="120" autocomplete="name"></label>
+    <label>Phone number *<input name="phone_number" required maxlength="30" autocomplete="tel"></label>
+    <label>Email address<input name="email" type="email" autocomplete="email"></label>
+    <label>Gender *<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label>
+    <label>Local Government Area *<select name="lga" required>
+      <option value="">Select LGA</option>
+      <option>Bade</option><option>Jakusko</option>
+    </select></label>
+    <label>Ward<input name="ward" maxlength="100"></label>
+    <label>Polling unit *<input name="polling_unit" required maxlength="120"></label>
+    <label>Occupation *<input name="occupation" required maxlength="120"></label>
+    <label class="full">Community / town<input name="community" maxlength="120"></label>
+    <label class="full">Passport photograph *<input id="passport" name="passport" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+    <p class="note full">Upload a JPG, PNG or WEBP image. Maximum size: 3 MB.</p>
+    <label class="consent full"><input type="checkbox" id="consent" required><span>I confirm that the information provided is accurate and agree to its use for S4KAITAFI membership administration.</span></label>
+    <div class="full"><button id="submitBtn" type="submit">Submit registration</button><div id="status" role="status" aria-live="polite"></div></div>
+  </form>
+  <p class="note">Your submitted details are not publicly displayed. For now, do not submit sensitive identity documents or payment information through this form.</p>
+</section>
+<section class="panel admin-access">
+  <details>
+    <summary>Administrator access</summary>
+    <div id="adminLoginArea">
+      <p class="note">Authorised S4KAITAFI administrator only.</p>
+      <form id="adminLoginForm" class="admin-grid">
+        <label>Email address<input id="adminEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <div class="full"><button id="adminLoginBtn" type="submit">Admin sign in</button><div id="adminStatus" role="status" aria-live="polite"></div></div>
+      </form>
+    </div>
+    <div id="adminPanel" hidden>
+      <h2>Membership administration</h2>
+      <div class="admin-actions"><button id="refreshMembers" type="button">Refresh records</button><button id="exportMembers" class="secondary" type="button">Export CSV</button><button id="adminLogout" class="secondary" type="button">Sign out</button></div>
+      <div class="admin-stats"><div class="admin-stat"><strong>Total registrations</strong><br><span id="totalCount">0</span></div><div class="admin-stat"><strong>Bade</strong><br><span id="badeCount">0</span></div><div class="admin-stat"><strong>Jakusko</strong><br><span id="jakuskoCount">0</span></div></div>
+      <label>Search members<input id="memberSearch" type="search" placeholder="Name, phone, LGA, ward, polling unit…"></label>
+      <p class="note" id="memberStatus" role="status" aria-live="polite"></p>
+      <div class="admin-table-wrap"><table><thead><tr><th>Passport</th><th>Full name</th><th>Phone</th><th>Email</th><th>Gender</th><th>LGA</th><th>Ward</th><th>Polling unit</th><th>Occupation</th><th>Community</th><th>Date</th></tr></thead><tbody id="memberRows"></tbody></table></div>
+    </div>
+  </details>
+</section>
+</main>
+<footer>© <span id="year"></span> S4KAITAFI · Society for Kaitafi</footer>© <span id="year"></span> S4KAITAFI · Society for Kaitafi</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://cmdwpmygxaqwgxooqmbp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_C5qYyZFVMqAopdYevmbMog_12plmGuJ";
+document.getElementById("year").textContent = new Date().getFullYear();
+const form = document.getElementById("memberForm");
+const statusBox = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!document.getElementById("consent").checked) return;
+  submitBtn.disabled = true;
+  statusBox.textContent = "Submitting…";
+  const data = Object.fromEntries(new FormData(form).entries());
+  const passportFile = document.getElementById("passport").files[0];
+  try {
+    if (!passportFile) throw new Error("Please select a passport photograph.");
+    if (passportFile.size > 3 * 1024 * 1024) throw new Error("Passport photograph must be 3 MB or smaller.");
+    const ext = passportFile.type === "image/png" ? "png" : passportFile.type === "image/webp" ? "webp" : "jpg";
+    const photoPath = `registrations/${crypto.randomUUID()}.${ext}`;
+    const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/member-passports/${photoPath}`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Content-Type": passportFile.type,
+        "x-upsert": "false"
+      },
+      body: passportFile
+    });
+    if (!uploadResponse.ok) throw new Error(await uploadResponse.text());
+    data.passport_url = photoPath;
+    delete data.passport;
+    for (const key of ["email","ward","community"]) if (!data[key]) data[key] = null;
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(detail || `Request failed (${response.status})`);
+    }
+    form.reset();
+    statusBox.textContent = "Registration submitted successfully. Thank you.";
+  } catch (error) {
+    statusBox.textContent = "Registration could not be submitted. Please check your connection and try again.";
+    console.error(error);
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// Admin access is enforced by Supabase Auth and the database Row Level Security policies.
+const ADMIN_EMAIL = "s4kaitafi@gmail.com";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const loginForm = document.getElementById("adminLoginForm");
+const adminStatus = document.getElementById("adminStatus");
+const adminPanel = document.getElementById("adminPanel");
+const adminLoginArea = document.getElementById("adminLoginArea");
+let cachedMembers = [];
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+  const password = document.getElementById("adminPassword").value;
+  const btn = document.getElementById("adminLoginBtn");
+  if (email !== ADMIN_EMAIL) { adminStatus.textContent = "This email is not authorised for administrator access."; return; }
+  btn.disabled = true; adminStatus.textContent = "Signing in…";
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  btn.disabled = false;
+  if (error) { adminStatus.textContent = "Sign-in failed. Check your email and password."; return; }
+  if ((data.user?.email || "").toLowerCase() !== ADMIN_EMAIL) {
+    await supabase.auth.signOut(); adminStatus.textContent = "This account is not authorised."; return;
+  }
+  adminStatus.textContent = "Signed in.";
+  adminLoginArea.hidden = true; adminPanel.hidden = false;
+  await loadMembers();
+});
+
+async function loadMembers() {
+  const out = document.getElementById("memberStatus");
+  out.textContent = "Loading membership records…";
+  const { data, error } = await supabase.from("members").select("id,full_name,phone_number,email,gender,lga,ward,polling_unit,occupation,community,passport_url,created_at").order("created_at", { ascending: false });
+  if (error) { out.textContent = "Could not load records. Please sign in again or contact the system administrator."; return; }
+  cachedMembers = data || [];
+  document.getElementById("totalCount").textContent = cachedMembers.length;
+  document.getElementById("badeCount").textContent = cachedMembers.filter(x => x.lga === "Bade").length;
+  document.getElementById("jakuskoCount").textContent = cachedMembers.filter(x => x.lga === "Jakusko").length;
+  await renderMembers();
+  out.textContent = `${cachedMembers.length} registration record(s) loaded.`;
+}
+
+async function renderMembers() {
+  const q = document.getElementById("memberSearch").value.trim().toLowerCase();
+  const filtered = cachedMembers.filter(m => [m.full_name,m.phone_number,m.email,m.gender,m.lga,m.ward,m.polling_unit,m.occupation,m.community].some(v => String(v || "").toLowerCase().includes(q)));
+  const rows = document.getElementById("memberRows"); rows.innerHTML = "";
+  for (const m of filtered) {
+    let photo = "—";
+    if (m.passport_url) {
+      const { data } = await supabase.storage.from("member-passports").createSignedUrl(m.passport_url, 300);
+      if (data?.signedUrl) photo = `<a href="${data.signedUrl}" target="_blank" rel="noopener"><img class="admin-photo" src="${data.signedUrl}" alt="Passport photo"></a>`;
+    }
+    const tr = document.createElement("tr");
+    const vals = [m.full_name,m.phone_number,m.email,m.gender,m.lga,m.ward,m.polling_unit,m.occupation,m.community,m.created_at ? new Date(m.created_at).toLocaleDateString() : ""];
+    tr.innerHTML = `<td>${photo}</td>` + vals.map(v => `<td></td>`).join("");
+    [...tr.querySelectorAll("td")].slice(1).forEach((td,i) => td.textContent = vals[i] || "—");
+    rows.appendChild(tr);
+  }
+  if (!filtered.length) { const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=11; td.textContent="No matching registrations."; tr.appendChild(td); rows.appendChild(tr); }
+}
+
+document.getElementById("memberSearch").addEventListener("input", renderMembers);
+document.getElementById("refreshMembers").addEventListener("click", loadMembers);
+document.getElementById("adminLogout").addEventListener("click", async () => {
+  await supabase.auth.signOut(); cachedMembers = []; adminPanel.hidden = true; adminLoginArea.hidden = false; loginForm.reset(); adminStatus.textContent = "You have signed out.";
+});
+document.getElementById("exportMembers").addEventListener("click", () => {
+  const cols = ["full_name","phone_number","email","gender","lga","ward","polling_unit","occupation","community","created_at"];
+  const esc = v => `"${String(v ?? "").replaceAll('"','""')}"`;
+  const csv = [cols.join(","), ...cachedMembers.map(m => cols.map(c => esc(m[c])).join(","))].join("\r\n");
+  const blob = new Blob(["\uFEFF" + csv], {type:"text/csv;charset=utf-8;"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "S4KAITAFI_Members.csv"; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>

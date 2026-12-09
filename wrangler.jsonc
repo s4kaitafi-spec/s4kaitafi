@@ -3,7 +3,7 @@
   "name": "s4kaitafi",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": ".",
+    "directory": "./public",
     "not_found_handling": "single-page-application"
   }
 }

@@ -28,7 +28,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{d
 <section class="panel" id="about"><h2>About S4KAITAFI</h2><p>S4KAITAFI is a membership organisation associated with Hon. Sani Ahmad Kaitafi of the Bade–Jakusko Federal Constituency, Yobe State.</p><div class="facts"><div class="fact"><strong>Organisation</strong><br>Society for Kaitafi (S4KAITAFI)</div><div class="fact"><strong>Party affiliation</strong><br>African Democratic Congress (ADC)</div><div class="fact"><strong>Constituency</strong><br>Bade–Jakusko, Yobe State</div></div></section>
 <section class="panel" id="profile"><div class="profile-head"><div><h2>Hon. Sani Ahmad Kaitafi</h2><p>Public profile · Bade–Jakusko Federal Constituency, Yobe State</p><p>Hon. Sani Ahmad Kaitafi is listed by the Independent National Electoral Commission as the African Democratic Congress candidate for the Bade/Jak usko Federal Constituency in the January 2027 House of Representatives election. Public reporting has also described his earlier work with the Federal Inland Revenue Service and his service as a Special Assistant to the President of the 9th Senate.</p></div><div><div class="adc-flag" role="img" aria-label="African Democratic Congress flag: green, yellow and red horizontal stripes"><span class="g"></span><span class="y"></span><span class="r"></span></div><div class="flag-caption">African Democratic Congress (ADC)</div></div></div>
 <div class="gallery">
-<article class="photo-card"><img src="https://pbs.twimg.com/media/G8d3xGEXAAAuLSC.jpg" alt="Portrait of Sani Ahmad Kaitafi" loading="lazy"><p>Leadership, integrity and public service.</p></article>
+<article class="photo-card"><div class="photo-placeholder">S4KAITAFI<br>Official Portrait Coming Soon</div><p>Leadership, integrity and public service.</p></article>
 <article class="photo-card"><img src="https://pbs.twimg.com/profile_images/1997404676321427456/pA-4xWLe.jpg" alt="Sani Ahmad Kaitafi in traditional attire" loading="lazy"><p>Community engagement and representation.</p></article>
 <article class="photo-card"><div class="photo-placeholder">Third official photograph<br>Photo space reserved</div><p>Serving the interests of Bade–Jakusko.</p></article>
 </div><p class="profile-note">Photographs are linked from the public X account associated with Sani Ahmad Kaitafi. The third image space is reserved for an additional approved photograph.</p><div class="slogan">TOGETHER FOR A BETTER BADE–JAKUSKO.</div><p class="profile-note">Reference: <a href="https://www.inecnigeria.org/documents/uploads/2026/10/91d3a4e8-9463-49a2-ae6a-d57a82f909c3-final-list-yobe-house-of-representatives.pdf" target="_blank" rel="noopener">INEC final list of Yobe House of Representatives candidates</a> · <a href="https://thenationonlineng.net/will-tomorrow-ever-come-for-these-youths/" target="_blank" rel="noopener">The Nation profile</a> · <a href="https://x.com/KaitafiS" target="_blank" rel="noopener">Public X profile</a>.</p></section>
@@ -48,24 +48,73 @@ const statusBox = document.getElementById("status");
 const submitBtn = document.getElementById("submitBtn");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!document.getElementById("consent").checked) return;
-  submitBtn.disabled = true; statusBox.textContent = "Submitting…";
-  const data = Object.fromEntries(new FormData(form).entries());
+  event.stopPropagation();
+  statusBox.textContent = "";
+  if (!form.reportValidity()) return;
+  if (!document.getElementById("consent").checked) {
+    statusBox.textContent = "Please tick the consent box before submitting.";
+    return;
+  }
   const passportFile = document.getElementById("passport").files[0];
+  if (!passportFile) { statusBox.textContent = "Please select a passport photograph."; return; }
+  if (passportFile.size > 3 * 1024 * 1024) { statusBox.textContent = "Passport photograph must be 3 MB or smaller."; return; }
+  if (!/^image\/(jpeg|png|webp)$/.test(passportFile.type)) { statusBox.textContent = "Please upload a JPG, PNG or WEBP image."; return; }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+  statusBox.textContent = "Uploading your photograph and saving your registration. Please wait…";
+  const data = Object.fromEntries(new FormData(form).entries());
+  delete data.passport;
+  for (const key of ["email", "ward", "community"]) if (!data[key]) data[key] = null;
+
   try {
-    if (!passportFile) throw new Error("Please select a passport photograph.");
-    if (passportFile.size > 3 * 1024 * 1024) throw new Error("Passport photograph must be 3 MB or smaller.");
+    // Avoid crypto.randomUUID(), which is unavailable in some older mobile browsers.
+    const makeId = () => (window.crypto && crypto.randomUUID)
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
     const ext = passportFile.type === "image/png" ? "png" : passportFile.type === "image/webp" ? "webp" : "jpg";
-    const photoPath = `registrations/${crypto.randomUUID()}.${ext}`;
-    const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/member-passports/${photoPath}`, {method:"POST",headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Content-Type":passportFile.type,"x-upsert":"false"},body:passportFile});
-    if (!uploadResponse.ok) throw new Error(await uploadResponse.text());
-    data.passport_url = photoPath; delete data.passport;
-    for (const key of ["email","ward","community"]) if (!data[key]) data[key] = null;
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Prefer":"return=minimal"},body:JSON.stringify(data)});
-    if (!response.ok) { const detail = await response.text(); throw new Error(detail || `Request failed (${response.status})`); }
-    form.reset(); statusBox.textContent = "Registration submitted successfully. Thank you.";
-  } catch (error) { statusBox.textContent = "Registration could not be submitted. Please check your connection and try again."; console.error(error); }
-  finally { submitBtn.disabled = false; }
+    const photoPath = `registrations/${makeId()}.${ext}`;
+
+    const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/member-passports/${photoPath}`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Content-Type": passportFile.type,
+        "x-upsert": "false"
+      },
+      body: passportFile
+    });
+    if (!uploadResponse.ok) {
+      const detail = await uploadResponse.text();
+      throw new Error(`Photo upload failed (HTTP ${uploadResponse.status}): ${detail.slice(0, 300)}`);
+    }
+
+    data.passport_url = photoPath;
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(`Saving member details failed (HTTP ${response.status}): ${detail.slice(0, 300)}`);
+    }
+
+    form.reset();
+    statusBox.textContent = "Registration submitted successfully. Your details have been received.";
+  } catch (error) {
+    console.error("S4KAITAFI registration error:", error);
+    statusBox.textContent = `Registration was NOT confirmed: ${error && error.message ? error.message : "Please check your connection."} Your entries have been kept. Please do not submit again until this message is checked.`;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit registration";
+  }
 });
 // Admin access is enforced by Supabase Auth and the database Row Level Security policies.
 const ADMIN_EMAIL = "s4kaitafi@gmail.com";

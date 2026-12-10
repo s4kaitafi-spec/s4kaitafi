@@ -28,13 +28,13 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{d
 <section class="panel" id="about"><h2>About S4KAITAFI</h2><p>S4KAITAFI is a membership organisation associated with Hon. Sani Ahmad Kaitafi of the Bade–Jakusko Federal Constituency, Yobe State.</p><div class="facts"><div class="fact"><strong>Organisation</strong><br>Society for Kaitafi (S4KAITAFI)</div><div class="fact"><strong>Party affiliation</strong><br>African Democratic Congress (ADC)</div><div class="fact"><strong>Constituency</strong><br>Bade–Jakusko, Yobe State</div></div></section>
 <section class="panel" id="profile"><div class="profile-head"><div><h2>Hon. Sani Ahmad Kaitafi</h2><p>Public profile · Bade–Jakusko Federal Constituency, Yobe State</p><p>Hon. Sani Ahmad Kaitafi is listed by the Independent National Electoral Commission as the African Democratic Congress candidate for the Bade/Jak usko Federal Constituency in the January 2027 House of Representatives election. Public reporting has also described his earlier work with the Federal Inland Revenue Service and his service as a Special Assistant to the President of the 9th Senate.</p></div><div><div class="adc-flag" role="img" aria-label="African Democratic Congress flag: green, yellow and red horizontal stripes"><span class="g"></span><span class="y"></span><span class="r"></span></div><div class="flag-caption">African Democratic Congress (ADC)</div></div></div>
 <div class="gallery">
-<article class="photo-card"><div class="photo-placeholder">S4KAITAFI<br>Official Portrait Coming Soon</div><p>Leadership, integrity and public service.</p></article>
+<article class="photo-card"><img src="https://pbs.twimg.com/media/G8d3xGEXAAAuLSC.jpg" alt="Portrait of Sani Ahmad Kaitafi" loading="lazy"><p>Leadership, integrity and public service.</p></article>
 <article class="photo-card"><img src="https://pbs.twimg.com/profile_images/1997404676321427456/pA-4xWLe.jpg" alt="Sani Ahmad Kaitafi in traditional attire" loading="lazy"><p>Community engagement and representation.</p></article>
 <article class="photo-card"><div class="photo-placeholder">Third official photograph<br>Photo space reserved</div><p>Serving the interests of Bade–Jakusko.</p></article>
 </div><p class="profile-note">Photographs are linked from the public X account associated with Sani Ahmad Kaitafi. The third image space is reserved for an additional approved photograph.</p><div class="slogan">TOGETHER FOR A BETTER BADE–JAKUSKO.</div><p class="profile-note">Reference: <a href="https://www.inecnigeria.org/documents/uploads/2026/10/91d3a4e8-9463-49a2-ae6a-d57a82f909c3-final-list-yobe-house-of-representatives.pdf" target="_blank" rel="noopener">INEC final list of Yobe House of Representatives candidates</a> · <a href="https://thenationonlineng.net/will-tomorrow-ever-come-for-these-youths/" target="_blank" rel="noopener">The Nation profile</a> · <a href="https://x.com/KaitafiS" target="_blank" rel="noopener">Public X profile</a>.</p></section>
 <section class="panel" id="register"><h2>Member registration</h2><p>Please enter accurate details. Submission records your registration in the S4KAITAFI membership database.</p>
 <form id="memberForm" novalidate>
-<label>Full name *<input name="full_name" required minlength="2" maxlength="120" autocomplete="name"></label><label>Phone number *<input name="phone_number" required maxlength="30" autocomplete="tel"></label><label>Email address<input name="email" type="email" autocomplete="email"></label><label>Gender *<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label><label>Local Government Area *<select name="lga" required><option value="">Select LGA</option><option>Bade</option><option>Jakusko</option></select></label><label>Ward<input name="ward" maxlength="100"></label><label>Polling unit *<input name="polling_unit" required maxlength="120"></label><label>Occupation *<input name="occupation" required maxlength="120"></label><label class="full">Community / town<input name="community" maxlength="120"></label><label class="full">Passport photograph *<input id="passport" name="passport" type="file" accept="image/jpeg,image/png,image/webp" required></label><p class="note full">Upload a JPG, PNG or WEBP image. Maximum size: 3 MB.</p><label class="consent full"><input type="checkbox" id="consent" required><span>I confirm that the information provided is accurate and agree to its use for S4KAITAFI membership administration.</span></label><div class="full"><button id="submitBtn" type="submit">Submit registration</button><div id="status" role="status" aria-live="polite"></div></div>
+<label>Full name *<input name="full_name" required minlength="2" maxlength="120" autocomplete="name"></label><label>Phone number *<input name="phone_number" required maxlength="30" autocomplete="tel"></label><label>Email address<input name="email" type="email" autocomplete="email"></label><label>Gender *<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label><label>Local Government Area *<select name="lga" required><option value="">Select LGA</option><option>Bade</option><option>Jakusko</option></select></label><label>Ward<input name="ward" maxlength="100"></label><label>Polling unit *<input name="polling_unit" required maxlength="120"></label><label>Occupation *<input name="occupation" required maxlength="120"></label><label class="full">Community / town<input name="community" maxlength="120"></label><label class="full">Passport photograph *<input id="passport" name="passport" type="file" accept="image/jpeg,image/png,image/webp" required></label><p class="note full">Upload a JPG, PNG or WEBP image. Maximum size: 3 MB.</p><label class="consent full"><input type="checkbox" id="consent" required><span>I confirm that the information provided is accurate and agree to its use for S4KAITAFI membership administration.</span></label><div class="full"><button id="submitBtn" type="button">Submit registration</button><div id="status" role="status" aria-live="polite"></div></div>
 </form><p class="note">Your submitted details are not publicly displayed. For now, do not submit sensitive identity documents or payment information through this form.</p></section>
 <section class="panel admin-access"><details><summary>Administrator access</summary><div id="adminLoginArea"><p class="note">Authorised S4KAITAFI administrator only.</p><form id="adminLoginForm" class="admin-grid"><label>Email address<input id="adminEmail" type="email" autocomplete="username" required></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password" required></label><div class="full"><button id="adminLoginBtn" type="submit">Admin sign in</button><div id="adminStatus" role="status" aria-live="polite"></div></div></form></div><div id="adminPanel" hidden><h2>Membership administration</h2><div class="admin-actions"><button id="refreshMembers" type="button">Refresh records</button><button id="exportMembers" class="secondary" type="button">Export CSV</button><button id="adminLogout" class="secondary" type="button">Sign out</button></div><div class="admin-stats"><div class="admin-stat"><strong>Total registrations</strong><br><span id="totalCount">0</span></div><div class="admin-stat"><strong>Bade</strong><br><span id="badeCount">0</span></div><div class="admin-stat"><strong>Jakusko</strong><br><span id="jakuskoCount">0</span></div></div><label>Search members<input id="memberSearch" type="search" placeholder="Name, phone, LGA, ward, polling unit…"></label><p class="note" id="memberStatus" role="status" aria-live="polite"></p><div class="admin-table-wrap"><table><thead><tr><th>Passport</th><th>Full name</th><th>Phone</th><th>Email</th><th>Gender</th><th>LGA</th><th>Ward</th><th>Polling unit</th><th>Occupation</th><th>Community</th><th>Date</th></tr></thead><tbody id="memberRows"></tbody></table></div></div></details></section>
 </main><footer>© <span id="year"></span> S4KAITAFI · Society for Kaitafi</footer>
@@ -46,26 +46,38 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const form = document.getElementById("memberForm");
 const statusBox = document.getElementById("status");
 const submitBtn = document.getElementById("submitBtn");
-// Immediate feedback on every tap, even on mobile browsers with inconsistent validation UI.
-submitBtn.addEventListener("click", () => {
-  statusBox.textContent = "Checking your details…";
-});
-form.addEventListener("submit", async (event) => {
+submitBtn.addEventListener("click", async (event) => {
   event.preventDefault();
-  event.stopPropagation();
-  statusBox.textContent = "";
-  if (!form.reportValidity()) {
-    statusBox.textContent = "Please complete all required fields correctly before submitting.";
+  statusBox.textContent = "Checking your details…";
+  statusBox.style.color = "#075b45";
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    statusBox.textContent = "Please complete all required fields correctly.";
+    statusBox.style.color = "#b42318";
     return;
   }
   if (!document.getElementById("consent").checked) {
     statusBox.textContent = "Please tick the consent box before submitting.";
+    statusBox.style.color = "#b42318";
     return;
   }
   const passportFile = document.getElementById("passport").files[0];
-  if (!passportFile) { statusBox.textContent = "Please select a passport photograph."; return; }
-  if (passportFile.size > 3 * 1024 * 1024) { statusBox.textContent = "Passport photograph must be 3 MB or smaller."; return; }
-  if (!/^image\/(jpeg|png|webp)$/.test(passportFile.type)) { statusBox.textContent = "Please upload a JPG, PNG or WEBP image."; return; }
+  if (!passportFile) {
+    statusBox.textContent = "Please select a passport photograph.";
+    statusBox.style.color = "#b42318";
+    return;
+  }
+  if (passportFile.size > 3 * 1024 * 1024) {
+    statusBox.textContent = "Passport photograph must be 3 MB or smaller.";
+    statusBox.style.color = "#b42318";
+    return;
+  }
+  if (!/^image\/(jpeg|png|webp)$/.test(passportFile.type)) {
+    statusBox.textContent = "Please upload a JPG, PNG or WEBP image.";
+    statusBox.style.color = "#b42318";
+    return;
+  }
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Submitting…";
@@ -75,7 +87,6 @@ form.addEventListener("submit", async (event) => {
   for (const key of ["email", "ward", "community"]) if (!data[key]) data[key] = null;
 
   try {
-    // Avoid crypto.randomUUID(), which is unavailable in some older mobile browsers.
     const makeId = () => (window.crypto && crypto.randomUUID)
       ? crypto.randomUUID()
       : `${Date.now()}-${Math.random().toString(16).slice(2)}-${Math.random().toString(16).slice(2)}`;
@@ -94,7 +105,7 @@ form.addEventListener("submit", async (event) => {
     });
     if (!uploadResponse.ok) {
       const detail = await uploadResponse.text();
-      throw new Error(`Photo upload failed (HTTP ${uploadResponse.status}): ${detail.slice(0, 300)}`);
+      throw new Error(`Passport upload failed (HTTP ${uploadResponse.status}): ${detail.slice(0, 250)}`);
     }
 
     data.passport_url = photoPath;
@@ -110,14 +121,16 @@ form.addEventListener("submit", async (event) => {
     });
     if (!response.ok) {
       const detail = await response.text();
-      throw new Error(`Saving member details failed (HTTP ${response.status}): ${detail.slice(0, 300)}`);
+      throw new Error(`Database rejected the registration (HTTP ${response.status}): ${detail.slice(0, 250)}`);
     }
 
+    statusBox.textContent = "SUCCESS! Your registration has been received. You can now see this member in the admin dashboard.";
+    statusBox.style.color = "#087443";
     form.reset();
-    statusBox.textContent = "Registration submitted successfully. Your details have been received.";
   } catch (error) {
     console.error("S4KAITAFI registration error:", error);
-    statusBox.textContent = `Registration was NOT confirmed: ${error && error.message ? error.message : "Please check your connection."} Your entries have been kept. Please do not submit again until this message is checked.`;
+    statusBox.textContent = `REGISTRATION NOT SAVED: ${error?.message || "Network or browser error. Please try again."}`;
+    statusBox.style.color = "#b42318";
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Submit registration";

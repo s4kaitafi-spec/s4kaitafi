@@ -48,24 +48,79 @@ const statusBox = document.getElementById("status");
 const submitBtn = document.getElementById("submitBtn");
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!document.getElementById("consent").checked) return;
-  submitBtn.disabled = true; statusBox.textContent = "Submitting…";
-  const data = Object.fromEntries(new FormData(form).entries());
-  const passportFile = document.getElementById("passport").files[0];
+  const consent = document.getElementById("consent");
+  if (!consent.checked) {
+    statusBox.textContent = "Please tick the consent box before submitting.";
+    consent.focus();
+    return;
+  }
+
+  submitBtn.disabled = true;
+  statusBox.textContent = "Submitting your registration… Please wait.";
   try {
+    const formData = new FormData(form);
+    const passportFile = document.getElementById("passport").files[0];
     if (!passportFile) throw new Error("Please select a passport photograph.");
+    if (!passportFile.type || !["image/jpeg", "image/png", "image/webp"].includes(passportFile.type)) {
+      throw new Error("The passport must be a JPG, PNG or WEBP image.");
+    }
     if (passportFile.size > 3 * 1024 * 1024) throw new Error("Passport photograph must be 3 MB or smaller.");
+
+    const data = Object.fromEntries(formData.entries());
+    delete data.passport;
+    for (const key of ["email", "ward", "community"]) {
+      if (!String(data[key] || "").trim()) data[key] = null;
+    }
+
+    const makeId = () => (window.crypto && typeof window.crypto.randomUUID === "function")
+      ? window.crypto.randomUUID()
+      : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+          const r = Math.random() * 16 | 0;
+          return (c === "x" ? r : (r & 3 | 8)).toString(16);
+        });
     const ext = passportFile.type === "image/png" ? "png" : passportFile.type === "image/webp" ? "webp" : "jpg";
-    const photoPath = `registrations/${crypto.randomUUID()}.${ext}`;
-    const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/member-passports/${photoPath}`, {method:"POST",headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Content-Type":passportFile.type,"x-upsert":"false"},body:passportFile});
-    if (!uploadResponse.ok) throw new Error(await uploadResponse.text());
-    data.passport_url = photoPath; delete data.passport;
-    for (const key of ["email","ward","community"]) if (!data[key]) data[key] = null;
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,"Prefer":"return=minimal"},body:JSON.stringify(data)});
-    if (!response.ok) { const detail = await response.text(); throw new Error(detail || `Request failed (${response.status})`); }
-    form.reset(); statusBox.textContent = "Registration submitted successfully. Thank you.";
-  } catch (error) { statusBox.textContent = "Registration could not be submitted. Please check your connection and try again."; console.error(error); }
-  finally { submitBtn.disabled = false; }
+    const photoPath = `registrations/${makeId()}.${ext}`;
+
+    const uploadResponse = await fetch(`${SUPABASE_URL}/storage/v1/object/member-passports/${photoPath}`, {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Content-Type": passportFile.type,
+        "x-upsert": "false"
+      },
+      body: passportFile
+    });
+    if (!uploadResponse.ok) {
+      const detail = await uploadResponse.text();
+      throw new Error(`Passport upload failed (HTTP ${uploadResponse.status}): ${detail || uploadResponse.statusText}`);
+    }
+
+    data.passport_url = photoPath;
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(`Saving member details failed (HTTP ${response.status}): ${detail || response.statusText}`);
+    }
+
+    form.reset();
+    statusBox.textContent = "Registration submitted successfully. Thank you. Your details have been received.";
+  } catch (error) {
+    console.error("S4KAITAFI registration error:", error);
+    const message = error && error.message ? error.message : String(error);
+    statusBox.textContent = `Registration was NOT confirmed. ${message}. Your entries have been kept; please do not submit again until this message is checked.`;
+  } finally {
+    submitBtn.disabled = false;
+  }
 });
 // Admin access is enforced by Supabase Auth and the database Row Level Security policies.
 const ADMIN_EMAIL = "s4kaitafi@gmail.com";
